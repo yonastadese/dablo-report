@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DABLO Law Firm — Website Performance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Source+Serif+4:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+:root {
+  --font-anthropic-sans: 'Poppins', system-ui, sans-serif;
+  --font-anthropic-serif: 'Source Serif 4', Georgia, serif;
+  --color-fg: #1b1b2f; --color-fg-muted: #5e5e74; --color-bg: #f7f5f0; --color-panel: #ffffff;
+  --color-border-line: #e4e0d6; --color-ok: #2e7d4f; --color-warn: #b7791f; --color-bad: #b42318;
+  --cds-font-size-caption: 12.5px; --cds-font-size-body: 14.5px; --cds-font-size-heading: 17px; --cds-font-size-title: 30px;
+  --cds-font-weight-medium: 500;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px; --cds-gap-xl: 32px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 20px; --cds-pad-xl: 28px;
+  --cds-radius: 10px;
+  --cds-text-secondary: #5e5e74; --cds-surface-popover: #ffffff; --cds-border: #e4e0d6; --cds-shadow-popover: 0 6px 20px rgba(0,0,0,.12);
+}
+body { margin: 0; background: var(--color-bg); }
+.dl-wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 48px; }
+.dl-wrap > .dl > header { border-left: 4px solid #c9a227; padding-left: 16px; }
+.dl-foot { color: var(--color-fg-muted); font: 12px var(--font-anthropic-sans); margin-top: 32px; }
+</style>
+
+<script>
+(function(){
+  const RAW = {"overall": [{"Visitors": "734", "Bounce rate": "0.805", "Visit duration": "299"}], "channels": [{"Channel": "Organic search", "Visitors": "339", "Bounce rate": "0.737", "Visit duration": "321"}, {"Channel": "Direct", "Visitors": "307", "Bounce rate": "0.937", "Visit duration": "205"}, {"Channel": "Internal", "Visitors": "48", "Bounce rate": "0.379", "Visit duration": "217"}, {"Channel": "Referral", "Visitors": "21", "Bounce rate": "0.455", "Visit duration": "396"}, {"Channel": "AI search", "Visitors": "18", "Bounce rate": "0.684", "Visit duration": "579"}, {"Channel": "Social", "Visitors": "15", "Bounce rate": "0.765", "Visit duration": "247"}], "sources": [{"Source": "Direct / None", "Visitors": "307", "Bounce rate": "0.937", "Visit duration": "205"}, {"Source": "Google", "Visitors": "292", "Bounce rate": "0.759", "Visit duration": "345"}, {"Source": "Internal", "Visitors": "48", "Bounce rate": "0.379", "Visit duration": "217"}, {"Source": "Bing", "Visitors": "45", "Bounce rate": "0.604", "Visit duration": "238"}, {"Source": "ChatGPT", "Visitors": "11", "Bounce rate": "0.75", "Visit duration": "870"}, {"Source": "LinkedIn", "Visitors": "10", "Bounce rate": "0.636", "Visit duration": "247"}, {"Source": "yonastadese.github.io", "Visitors": "9", "Bounce rate": "0.2", "Visit duration": "487"}, {"Source": "Gemini", "Visitors": "7", "Bounce rate": "0.571", "Visit duration": "191"}, {"Source": "114.114.114.114", "Visitors": "4", "Bounce rate": "0.75", "Visit duration": "51"}, {"Source": "Facebook", "Visitors": "4", "Bounce rate": "1.0", "Visit duration": "0"}, {"Source": "legal500.com", "Visitors": "2", "Bounce rate": "0.5", "Visit duration": "170"}, {"Source": "rss", "Visitors": "2", "Bounce rate": "1.0", "Visit duration": "0"}, {"Source": "DuckDuckGo", "Visitors": "1", "Bounce rate": "1.0", "Visit duration": "0"}, {"Source": "Telegram", "Visitors": "1", "Bounce rate": "1.0", "Visit duration": "0"}, {"Source": "Yahoo!", "Visitors": "1", "Bounce rate": "0.0", "Visit duration": "18"}, {"Source": "euc-word-edit.officeapps.live.com", "Visitors": "1", "Bounce rate": "1.0", "Visit duration": "0"}, {"Source": "l.wl.co", "Visitors": "1", "Bounce rate": "0.0", "Visit duration": "579"}, {"Source": "lexafrica.com", "Visitors": "1", "Bounce rate": "1.0", "Visit duration": "0"}], "countries": [{"Country": "Ethiopia", "Visitors": "405"}, {"Country": "United States", "Visitors": "97"}, {"Country": "China", "Visitors": "32"}, {"Country": "Germany", "Visitors": "22"}, {"Country": "Netherlands", "Visitors": "19"}, {"Country": "United Kingdom", "Visitors": "14"}, {"Country": "Brazil", "Visitors": "13"}, {"Country": "Ireland", "Visitors": "11"}, {"Country": "South Africa", "Visitors": "10"}, {"Country": "Luxembourg", "Visitors": "9"}, {"Country": "Singapore", "Visitors": "9"}, {"Country": "Canada", "Visitors": "8"}, {"Country": "Colombia", "Visitors": "7"}, {"Country": "France", "Visitors": "6"}, {"Country": "India", "Visitors": "6"}, {"Country": "Argentina", "Visitors": "5"}, {"Country": "Japan", "Visitors": "4"}, {"Country": "Kenya", "Visitors": "4"}, {"Country": "Vietnam", "Visitors": "4"}, {"Country": "United Arab Emirates", "Visitors": "3"}, {"Country": "Ecuador", "Visitors": "3"}, {"Country": "Spain", "Visitors": "3"}, {"Country": "Hong Kong", "Visitors": "3"}, {"Country": "Mexico", "Visitors": "3"}, {"Country": "Nigeria", "Visitors": "3"}, {"Country": "Bangladesh", "Visitors": "2"}, {"Country": "Pakistan", "Visitors": "2"}, {"Country": "Thailand", "Visitors": "2"}, {"Country": "Turkey", "Visitors": "2"}, {"Country": "Venezuela", "Visitors": "2"}, {"Country": "Armenia", "Visitors": "1"}, {"Country": "Australia", "Visitors": "1"}, {"Country": "Bahrain", "Visitors": "1"}, {"Country": "Belarus", "Visitors": "1"}, {"Country": "Switzerland", "Visitors": "1"}, {"Country": "Costa Rica", "Visitors": "1"}, {"Country": "Ghana", "Visitors": "1"}, {"Country": "Indonesia", "Visitors": "1"}, {"Country": "South Korea", "Visitors": "1"}, {"Country": "Kazakhstan", "Visitors": "1"}, {"Country": "Malaysia", "Visitors": "1"}, {"Country": "Philippines", "Visitors": "1"}, {"Country": "Poland", "Visitors": "1"}, {"Country": "Qatar", "Visitors": "1"}, {"Country": "Romania", "Visitors": "1"}, {"Country": "Sierra Leone", "Visitors": "1"}, {"Country": "Somalia", "Visitors": "1"}, {"Country": "El Salvador", "Visitors": "1"}, {"Country": "Tanzania", "Visitors": "1"}, {"Country": "Uruguay", "Visitors": "1"}, {"Country": "Zambia", "Visitors": "1"}], "devices": [{"Device": "Desktop", "Visitors": "502", "Bounce rate": "0.818", "Visit duration": "277"}, {"Device": "Smartphone", "Visitors": "228", "Bounce rate": "0.77", "Visit duration": "336"}, {"Device": "Tablet", "Visitors": "4", "Bounce rate": "0.75", "Visit duration": "390"}], "pages": [{"Path": "/", "Section": "Home", "Visitors": "208", "Views": "411", "Bounce rate": "0.814", "Time on page": "29"}, {"Path": "/people/", "Section": "People", "Visitors": "61", "Views": "82", "Bounce rate": "0.562", "Time on page": "45"}, {"Path": "/a-controlled-door-to-full-foreign-ownership-the-nbes-2026-zero-draft-on-acquisitions-in-ethiopian-banks/", "Section": "Insight article", "Visitors": "44", "Views": "51", "Bounce rate": "0.821", "Time on page": "184"}, {"Path": "/immigration-insights-ethiopia-immigration-law-visas-work-permits-residence-law-in-ethiopia-what-foreign-nationals-and-employers-need-to-know/", "Section": "Insight article", "Visitors": "36", "Views": "49", "Bounce rate": "0.806", "Time on page": "241"}, {"Path": "/key-measures-under-ethiopias-tax-regime-minimum-alternative-tax-advance-tax-payments-and-the-disaster-risk-response-fund/", "Section": "Insight article", "Visitors": "33", "Views": "38", "Bounce rate": "0.879", "Time on page": "422"}, {"Path": "/addis-ababa-implements-revised-fixed-prices-for-house-sales-transaction-tax/", "Section": "Insight article", "Visitors": "27", "Views": "31", "Bounce rate": "0.857", "Time on page": "110"}, {"Path": "/contact-us/", "Section": "Contact", "Visitors": "23", "Views": "24", "Bounce rate": "0.692", "Time on page": "33"}, {"Path": "/how-are-llps-taxed-in-ethiopia-regulation-597-2026/", "Section": "Insight article", "Visitors": "21", "Views": "21", "Bounce rate": "0.812", "Time on page": "40"}, {"Path": "/insight-into-ethiopias-new-tax-penalty-waiver-directive/", "Section": "Insight article", "Visitors": "21", "Views": "25", "Bounce rate": "0.857", "Time on page": "459"}, {"Path": "/expertise/", "Section": "Expertise", "Visitors": "19", "Views": "23", "Bounce rate": "0.667", "Time on page": "5"}, {"Path": "/new-cassation-ruling-establishes-10-year-limitation-for-urban-land-recovery-claims/", "Section": "Insight article", "Visitors": "18", "Views": "20", "Bounce rate": "0.944", "Time on page": "940"}, {"Path": "/profile/", "Section": "About", "Visitors": "18", "Views": "25", "Bounce rate": "0.4", "Time on page": "44"}, {"Path": "/insights/", "Section": "Listing", "Visitors": "17", "Views": "35", "Bounce rate": "0.0", "Time on page": "22"}, {"Path": "/whats-changed-under-ethiopias-new-income-tax-amendment-proclamation-no-1395-2025/", "Section": "Insight article", "Visitors": "17", "Views": "25", "Bounce rate": "0.81", "Time on page": "527"}, {"Path": "/ethiopia-overhauls-its-customs-valuation-and-clearance-regime-a-senior-practitioners-guide-to-proclamation-no-1425-2026/", "Section": "Insight article", "Visitors": "16", "Views": "17", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/enforcing-foreign-judgments-and-arbitral-awards-in-ethiopia/", "Section": "Insight article", "Visitors": "15", "Views": "20", "Bounce rate": "0.733", "Time on page": "172"}, {"Path": "/people/dawit-kidane/", "Section": "People", "Visitors": "15", "Views": "15", "Bounce rate": "0.5", "Time on page": "63"}, {"Path": "/taxation-on-capital-gains-in-ethiopia/", "Section": "Insight article", "Visitors": "14", "Views": "18", "Bounce rate": "0.933", "Time on page": "210"}, {"Path": "/breaking-down-the-addis-ababa-city-new-residential-housing-rent-control-and-administration-directive/", "Section": "Insight article", "Visitors": "13", "Views": "15", "Bounce rate": "0.933", "Time on page": "206"}, {"Path": "/expertise/banking-financial-services/", "Section": "Expertise", "Visitors": "12", "Views": "19", "Bounce rate": "0.667", "Time on page": "55"}, {"Path": "/dablo-guide/ethiopia-ma-guide-signing-a-deal-is-not-the-same-as-being-allowed-to-complete-it/", "Section": "Guides", "Visitors": "11", "Views": "12", "Bounce rate": "0.75", "Time on page": "43"}, {"Path": "/ethiopias-property-door-is-open-now-there-is-a-rulebook/", "Section": "Insight article", "Visitors": "10", "Views": "10", "Bounce rate": "1.0", "Time on page": "18"}, {"Path": "/ethiopias-startup-law-a-new-framework-for-innovation-driven-businesses/", "Section": "Insight article", "Visitors": "10", "Views": "11", "Bounce rate": "1.0", "Time on page": "102"}, {"Path": "/dablo-guide/", "Section": "Guides", "Visitors": "9", "Views": "15", "Bounce rate": "0.167", "Time on page": "38"}, {"Path": "/ethiopias-new-disaster-response-fund-what-clients-need-to-know/", "Section": "Insight article", "Visitors": "9", "Views": "10", "Bounce rate": "0.778", "Time on page": "101"}, {"Path": "/news/", "Section": "Listing", "Visitors": "9", "Views": "12", "Bounce rate": "0.333", "Time on page": "173"}, {"Path": "/foreigners-can-own-homes-in-ethiopia-proclamation-1388-2025/", "Section": "Insight article", "Visitors": "8", "Views": "11", "Bounce rate": "0.75", "Time on page": "109"}, {"Path": "/e-commerce-companies-can-now-register-as-an-electronic-platform-operator-code-85125-or-as-an-electronics-intra-platform-operator-code-85126/", "Section": "Insight article", "Visitors": "7", "Views": "8", "Bounce rate": "1.0", "Time on page": "146"}, {"Path": "/ethiopias-insurance-regulatory-reform-what-insurers-brokers-investors-and-directors-should-prepare-for/", "Section": "Insight article", "Visitors": "7", "Views": "8", "Bounce rate": "0.857", "Time on page": "133"}, {"Path": "/expertise/investments/", "Section": "Expertise", "Visitors": "7", "Views": "8", "Bounce rate": "1.0", "Time on page": "20"}, {"Path": "/people/bruk-geremew/", "Section": "People", "Visitors": "7", "Views": "7", "Bounce rate": "0.0", "Time on page": "58"}, {"Path": "/people/hilina-mesfin/", "Section": "People", "Visitors": "7", "Views": "7", "Bounce rate": "0.0", "Time on page": "93"}, {"Path": "/people/tewodros-tena/", "Section": "People", "Visitors": "7", "Views": "7", "Bounce rate": "0.5", "Time on page": "69"}, {"Path": "/real-property-valuation-under-the-proclamation-no-1357-2024/", "Section": "Insight article", "Visitors": "7", "Views": "9", "Bounce rate": "0.714", "Time on page": "650"}, {"Path": "/vat-exemptions-revised-in-ethiopia-by-the-ministry-of-finance/", "Section": "Insight article", "Visitors": "7", "Views": "7", "Bounce rate": "0.857", "Time on page": "42"}, {"Path": "/ethiopia-implements-afcfta-tariff-concessions-council-of-ministers-regulation-no-574-2025/", "Section": "Insight article", "Visitors": "6", "Views": "6", "Bounce rate": "1.0", "Time on page": "34"}, {"Path": "/ethiopia-introduces-performance-based-investment-incentives/", "Section": "Insight article", "Visitors": "6", "Views": "7", "Bounce rate": "1.0", "Time on page": "5"}, {"Path": "/https-dablolawfirm-com-insights-competition-law-ethiopia-consumer-protection-comesa/", "Section": "Insight article", "Visitors": "6", "Views": "7", "Bounce rate": "0.5", "Time on page": "130"}, {"Path": "/news-and-publications-authorities-are-collecting-a-3-social-welfare-levy-on-imported-goods/", "Section": "Insight article", "Visitors": "6", "Views": "8", "Bounce rate": "0.8", "Time on page": "32"}, {"Path": "/practical-guide-to-ethiopias-collective-investment-schemes-directive/", "Section": "Insight article", "Visitors": "6", "Views": "8", "Bounce rate": "0.8", "Time on page": "49"}, {"Path": "/probation-in-ethiopia-what-employers-must-know-and-the-managerial-employee-exception/", "Section": "Insight article", "Visitors": "6", "Views": "6", "Bounce rate": "1.0", "Time on page": "285"}, {"Path": "/ethiopias-new-asset-recovery-framework-proclamation-no-1364-2025-explained/", "Section": "Insight article", "Visitors": "5", "Views": "5", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/expertise/energy-mining-natural-resources/", "Section": "Expertise", "Visitors": "5", "Views": "5", "Bounce rate": "0.667", "Time on page": "27"}, {"Path": "/legal-update-on-the-revised-property-tax-levied-by-the-addis-ababa-city-administration/", "Section": "Insight article", "Visitors": "5", "Views": "7", "Bounce rate": "1.0", "Time on page": "10"}, {"Path": "/the-ethiopian-deposit-insurance-fund-becomes-operational/", "Section": "Insight article", "Visitors": "5", "Views": "5", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/the-federal-supreme-court-issued-directive-no-17-2023-on-cassation-bench-appeal-procedures/", "Section": "Insight article", "Visitors": "5", "Views": "7", "Bounce rate": "0.5", "Time on page": "9"}, {"Path": "/Documents/Supreme%20Court%20Cassation%20Procedures%20Directive%2017%20-%202015.pdf", "Section": "Insight article", "Visitors": "4", "Views": "7", "Bounce rate": "0.0", "Time on page": "6"}, {"Path": "/content-compliance-liability-under-ethiopian-media-law-key-insights-a-applicable-legal-framework-proclamation-no-1238-2021-and-the-ethiopian-media-authorityema/", "Section": "Insight article", "Visitors": "4", "Views": "5", "Bounce rate": "1.0", "Time on page": "90"}, {"Path": "/dablo-law-firm-promotes-elilta-kefale-to-associate-i/", "Section": "Insight article", "Visitors": "4", "Views": "4", "Bounce rate": "0.667", "Time on page": "0"}, {"Path": "/dablo-law-firm-signs-strategic-cooperation-agreement-with-chinas-deheng-law-offices-and-beijing-dhh-law-firm/", "Section": "Insight article", "Visitors": "4", "Views": "4", "Bounce rate": "1.0", "Time on page": "562"}, {"Path": "/expertise/real-estate-property-construction-law/", "Section": "Expertise", "Visitors": "4", "Views": "5", "Bounce rate": "1.0", "Time on page": "52"}, {"Path": "/issues-in-a-real-estate-pre-sale-agreements-in-ethiopia/", "Section": "Insight article", "Visitors": "4", "Views": "4", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/people/betselot-kefelegn/", "Section": "People", "Visitors": "4", "Views": "4", "Bounce rate": "0.0", "Time on page": "18"}, {"Path": "/people/elilta-kefale/", "Section": "People", "Visitors": "4", "Views": "4", "Bounce rate": "0.0", "Time on page": "18"}, {"Path": "/people/iyasu-teketel/", "Section": "People", "Visitors": "4", "Views": "6", "Bounce rate": "0.5", "Time on page": "33"}, {"Path": "/people/meron-yibabe/", "Section": "People", "Visitors": "4", "Views": "5", "Bounce rate": "0.0", "Time on page": "46"}, {"Path": "/tax-holidays-customs-exemptions-and-sez-benefits-under-ethiopias-new-investment-incentives-implementation-directive/", "Section": "Insight article", "Visitors": "4", "Views": "6", "Bounce rate": "0.75", "Time on page": "45"}, {"Path": "/the-law-on-movable-collaterals-in-ethiopia-what-you-need-to-know/", "Section": "Insight article", "Visitors": "4", "Views": "5", "Bounce rate": "0.75", "Time on page": "5"}, {"Path": "/ethiopia-fully-opens-freight-forwarding-sector-to-foreign-investors/", "Section": "Insight article", "Visitors": "3", "Views": "3", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/ethiopias-cassation-bench-on-build-to-sell-housing-disputes-limits-on-specific-performance-and-the-duty-to-mitigate-loss/", "Section": "Insight article", "Visitors": "3", "Views": "3", "Bounce rate": "0.667", "Time on page": "15"}, {"Path": "/ethiopias-legal-year-in-review-2018-e-c/", "Section": "Insight article", "Visitors": "3", "Views": "3", "Bounce rate": "0.0", "Time on page": "16"}, {"Path": "/excise-tax-amendment-proclamation-no-1287-2023-becomes-operational/", "Section": "Insight article", "Visitors": "3", "Views": "3", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/expertise/fintech-ict-data-privacy/", "Section": "Expertise", "Visitors": "3", "Views": "3", "Bounce rate": "1.0", "Time on page": "17"}, {"Path": "/house-sales-in-addis-ababa-to-be-taxed-at-predetermined-prices/", "Section": "Insight article", "Visitors": "3", "Views": "6", "Bounce rate": "0.333", "Time on page": "321"}, {"Path": "/how-much-does-it-cost-to-file-a-case-in-ethiopia-courts/", "Section": "Insight article", "Visitors": "3", "Views": "4", "Bounce rate": "0.667", "Time on page": "123"}, {"Path": "/key-proposed-changes-under-the-draft-ethiopias-income-tax-amendment-proclamation/", "Section": "Insight article", "Visitors": "3", "Views": "3", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/national-bank-of-ethiopia-amends-limits-on-birr-and-foreign-currency-holding-directive/", "Section": "Insight article", "Visitors": "3", "Views": "3", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/overview-of-ethiopias-draft-real-estate-development-and-real-property-marketing-and-valuation-proclamation/", "Section": "Insight article", "Visitors": "3", "Views": "3", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/people/addisu-hailegebriel/", "Section": "People", "Visitors": "3", "Views": "3", "Bounce rate": "0.0", "Time on page": "10"}, {"Path": "/people/adugna-shimelis/", "Section": "People", "Visitors": "3", "Views": "3", "Bounce rate": "0.0", "Time on page": "34"}, {"Path": "/people/yoseph-genene/", "Section": "People", "Visitors": "3", "Views": "4", "Bounce rate": "0.5", "Time on page": "21"}, {"Path": "/regulatory-alert-nbe-eases-forex-restrictions-through-directive-no-fxd-04-2026/", "Section": "Insight article", "Visitors": "3", "Views": "3", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/regulatory-body-established-to-oversee-rent-prices-in-major-ethiopian-cities/", "Section": "Insight article", "Visitors": "3", "Views": "5", "Bounce rate": "0.75", "Time on page": "80"}, {"Path": "/the-distinction-between-a-commercial-agent-and-a-commission-agent-in-ethiopia/", "Section": "Insight article", "Visitors": "3", "Views": "3", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/the-federal-supreme-court-of-ethiopia-introduces-the-ai-powered-smart-court-system-in-collaboration-with-the-ethiopian-artificial-intelligence-institute/", "Section": "Insight article", "Visitors": "3", "Views": "4", "Bounce rate": "0.75", "Time on page": "12"}, {"Path": "/comprehensive-guide-to-trademark-registration-and-protection-in-ethiopia-by-dablo-law-firm-llp/", "Section": "Insight article", "Visitors": "2", "Views": "2", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/dablo-guide/collective-investment-schemes-ethiopia/", "Section": "Guides", "Visitors": "2", "Views": "4", "Bounce rate": "0.0", "Time on page": "6"}, {"Path": "/ethiopian-cassation-court-clarifies-dismissal-rules-for-five-days-absence/", "Section": "Insight article", "Visitors": "2", "Views": "4", "Bounce rate": "0.5", "Time on page": "106"}, {"Path": "/ethiopias-draft-directive-on-expat-employment-work-permits-key-legal-and-strategic-implications-for-investors/", "Section": "Insight article", "Visitors": "2", "Views": "2", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/ethiopias-financial-sector-liberalization-the-new-banking-business-proclamation-and-its-implications/", "Section": "Insight article", "Visitors": "2", "Views": "2", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/ethiopias-supreme-court-retained-earnings-are-not-reinvested-profits/", "Section": "Insight article", "Visitors": "2", "Views": "2", "Bounce rate": "0.5", "Time on page": "50"}, {"Path": "/expertise/capital-markets/", "Section": "Expertise", "Visitors": "2", "Views": "2", "Bounce rate": "1.0", "Time on page": "7"}, {"Path": "/expertise/employment-immigration/", "Section": "Expertise", "Visitors": "2", "Views": "2", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/expertise/intellectual-property/", "Section": "Expertise", "Visitors": "2", "Views": "2", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/expertise/regulatory-compliance/", "Section": "Expertise", "Visitors": "2", "Views": "2", "Bounce rate": "0.0", "Time on page": "2"}, {"Path": "/insights-nbe-virtual-assets-notice-2026/", "Section": "Insight article", "Visitors": "2", "Views": "2", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/legal-disclaimer/", "Section": "Insight article", "Visitors": "2", "Views": "3", "Bounce rate": "0.0", "Time on page": "3"}, {"Path": "/legal-pathways-for-foreign-banks-in-ethiopia-understanding-nbe-directive-no-sbb-94-2025/", "Section": "Insight article", "Visitors": "2", "Views": "2", "Bounce rate": "0.667", "Time on page": "93"}, {"Path": "/legal-update-on-the-national-payment-system-amendment-proclamation-no-1282-2022-2/", "Section": "Insight article", "Visitors": "2", "Views": "3", "Bounce rate": "0.5", "Time on page": "22"}, {"Path": "/legal-update-on-the-special-economic-zone-proclamation-no-1322-2024/", "Section": "Insight article", "Visitors": "2", "Views": "2", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/modernizing-ethiopias-courts-electronic-filing-virtual-hearings-in-focus/", "Section": "Insight article", "Visitors": "2", "Views": "3", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/news/page/2/", "Section": "Listing", "Visitors": "2", "Views": "2", "Bounce rate": "1.0", "Time on page": "12"}, {"Path": "/overview-of-the-ministry-of-finances-new-excise-stamp-management-directive-directive-no-1004-2024/", "Section": "Insight article", "Visitors": "2", "Views": "3", "Bounce rate": "1.0", "Time on page": "24"}, {"Path": "/people/andualem-dereje/", "Section": "People", "Visitors": "2", "Views": "2", "Bounce rate": "0.0", "Time on page": "14"}, {"Path": "/people/eden-belay/", "Section": "People", "Visitors": "2", "Views": "3", "Bounce rate": "0.0", "Time on page": "30"}, {"Path": "/people/gelila-daniel-kelkay/", "Section": "People", "Visitors": "2", "Views": "2", "Bounce rate": "0.0", "Time on page": "0"}, {"Path": "/people/kidus-beyene/", "Section": "People", "Visitors": "2", "Views": "4", "Bounce rate": "0.0", "Time on page": "8"}, {"Path": "/tag/directive/", "Section": "Insight article", "Visitors": "2", "Views": "2", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/tag/tax/", "Section": "Insight article", "Visitors": "2", "Views": "2", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/Documents/Legal%20Update%201%20-%20National%20Payment%20System.pdf", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "0.0", "Time on page": "5"}, {"Path": "/Documents/Legal%20Update%205%20-%20Property%20Tax%20(Addis%20Ababa).pdf", "Section": "Insight article", "Visitors": "1", "Views": "2", "Bounce rate": "0.0", "Time on page": "7"}, {"Path": "/about/addisu-hailegeberiel-profile/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/category/legal-updates/page/3/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/dablo-acts-as-independent-legal-advisor-on-ecma-registration-of-zemen-bank-s-c-securities/", "Section": "Insight article", "Visitors": "1", "Views": "2", "Bounce rate": "0.0", "Time on page": "738"}, {"Path": "/dablo-law-firm-announces-promotion-of-iyasu-to-head-of-consultancy-and-compliance-department/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/dablo-law-firm-earns-legal500-recognition/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/dablo-law-firm-llp-and-our-managing-partner-dawit-kidane-ranked-in-chambers-global-guide-2025/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/draft-amendment-to-federal-tax-administration-proclamation-no-983-2016/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/ethiopia-eases-investment-entry-requirements-for-foreign-investors-in-trade/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/ethiopia-eases-investment-entry-requirements-in-trade/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/ethiopia-streamlines-foreign-cso-registration-with-new-directive/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "5"}, {"Path": "/ethiopia-to-permit-foreign-nationals-to-acquire-immovable-property/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "0.0", "Time on page": "31"}, {"Path": "/ethiopian-investment-board-opens-doors-for-foreign-investors-in-restricted-trade-sectors/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/ethiopian-ministry-of-finance-issues-new-transfer-pricing-directive-to-ensure-arms-length-transactions/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/expertise/corporate-commercial-law/", "Section": "Expertise", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/expertise/hospitality-leisure/", "Section": "Expertise", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/expertise/litigation-dispute-resolution/", "Section": "Expertise", "Visitors": "1", "Views": "1", "Bounce rate": "0.0", "Time on page": "284"}, {"Path": "/expertise/medical-law/", "Section": "Expertise", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/expertise/ngo-civil-society-law/", "Section": "Expertise", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/expertise/tax-and-customs/", "Section": "Expertise", "Visitors": "1", "Views": "1", "Bounce rate": "0.0", "Time on page": "0"}, {"Path": "/from-classroom-to-counsel-cultivating-ethiopias-next-generation-of-corporate-lawyers/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/green-bonds-in-ethiopia-building-a-credible-legal-and-regulatory-framework-for-sustainable-finance/", "Section": "Insight article", "Visitors": "1", "Views": "2", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/guides/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "0.0", "Time on page": "17"}, {"Path": "/influential-shareholders-and-persons-with-significant-influence-in-the-ethiopian-banking-sector/", "Section": "Insight article", "Visitors": "1", "Views": "2", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/insights/page/2/", "Section": "Listing", "Visitors": "1", "Views": "2", "Bounce rate": "0.0", "Time on page": "23"}, {"Path": "/insights/page/3/", "Section": "Listing", "Visitors": "1", "Views": "1", "Bounce rate": "0.0", "Time on page": "27"}, {"Path": "/legal-update-directive-no-975-2023-for-selling-graded-and-value-added-export-coffee-in-foreign-currency-domestically/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/legal-update-on-foreign-exchange-directive-fxd-01-2024/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/navigating-ethiopias-ip-opportunities-and-challenges/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/nbe-circular-declares-personal-interest-bearing-loan-agreements-illegal/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/news/page/3/", "Section": "Listing", "Visitors": "1", "Views": "1", "Bounce rate": "0.0", "Time on page": "15"}, {"Path": "/news/page/4/", "Section": "Listing", "Visitors": "1", "Views": "2", "Bounce rate": "0.0", "Time on page": "19"}, {"Path": "/news/page/5/", "Section": "Listing", "Visitors": "1", "Views": "1", "Bounce rate": "0.0", "Time on page": "8"}, {"Path": "/people/fitsum-yitbarek/", "Section": "People", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/privacy-policy/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "0.0", "Time on page": "2"}, {"Path": "/roles-of-lawyers-and-other-professional-advisors-in-prospectus-preparation-under-directive-no-1030-2024/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/tag/tax-holidays/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "0.0", "Time on page": "18"}, {"Path": "/the-launch-of-esx-an-insight-into-membership-and-listing-rules/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}, {"Path": "/the-principle-of-reciprocity-in-ethiopian-trademark-law/", "Section": "Insight article", "Visitors": "1", "Views": "2", "Bounce rate": "0.0", "Time on page": "402"}, {"Path": "/understanding-the-legal-requirements-for-electronic-signatures-in-ethiopia/", "Section": "Insight article", "Visitors": "1", "Views": "1", "Bounce rate": "1.0", "Time on page": "0"}], "events": [{"Event": "Outbound link clicks", "Visitors": "13", "Count": "18", "Conversion rate": "0.018"}], "outbound": [{"Link": "https://drive.google.com/file/d/1IaTI1bXcrOXfxZZdsvskvM3UO7fO0hL1/view", "Type": "Other link", "Clicks": "3", "Visitors": "3"}, {"Link": "mailto:info@dablolawfirm.com", "Type": "Email", "Clicks": "7", "Visitors": "3"}, {"Link": "mailto:dawit@dablolawfirm.com", "Type": "Email", "Clicks": "2", "Visitors": "2"}, {"Link": "https://et.linkedin.com/in/dawit-kidane-3286bb70", "Type": "LinkedIn", "Clicks": "1", "Visitors": "1"}, {"Link": "https://www.instagram.com/p/CpyEW4ZMY71/", "Type": "Other link", "Clicks": "1", "Visitors": "1"}, {"Link": "https://www.linkedin.com/in/elilta-kefale-173b67257?utm_source=share_via&utm_content=profile&utm_medium=member_android", "Type": "LinkedIn", "Clicks": "1", "Visitors": "1"}, {"Link": "https://www.linkedin.com/in/yoseph-genene-039838179/", "Type": "LinkedIn", "Clicks": "1", "Visitors": "1"}, {"Link": "tel:+251 938 888 885", "Type": "Phone", "Clicks": "1", "Visitors": "1"}, {"Link": "tel:+251 938 888 887", "Type": "Phone", "Clicks": "1", "Visitors": "1"}]};
+  const store = {};
+  Object.keys(RAW).forEach(k => store[k] = {status:'ok', data: RAW[k], message:null, refreshing:false, truncated:false, meta:null});
+  const draws = [];
+  window.dash = {
+    colors: ['#4b2e83','#c9a227','#1f2a5a'],
+    data: (id) => store[id] || {status:'missing', data:[]},
+    calc: (id, o) => { store[id] = {status:'ok', data: o.fn(...o.inputs.map(i => store[i].data))}; },
+    draw: (name, fn) => draws.push([name, fn]),
+    onData: (fn) => fn(), params: () => ({}), setParams(){}, setLink(){}, refresh(){}
+  };
+  function runAll(){ draws.forEach(([n, fn]) => document.querySelectorAll('[data-draw="'+n+'"]').forEach(el => fn(el))); }
+  window.addEventListener('DOMContentLoaded', runAll);
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(runAll, 150); });
+})();
+</script>
+
+</head>
+<body>
+<div class="dl-wrap">
+<style>
+.dl { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.dl h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; line-height: 1.2; }
+.dl h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.dl .dl-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.dl .dl-lede { font-size: var(--cds-font-size-body); margin: var(--cds-gap-sm) 0 0; max-width: 60em; line-height: 1.5; }
+.dl .dl-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-md); }
+.dl .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--cds-gap-md); }
+.dl .dl-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); }
+.dl .dl-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.dl .dl-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.dl .dl-kpi-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+.dl .dl-kpi { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0 0; line-height: 1.2; }
+.dl .dl-kpi-foot { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.dl .dl-hl-title { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; text-transform: uppercase; letter-spacing: .04em; }
+.dl .dl-hl p.dl-hl-body { margin: var(--cds-gap-xs) 0 0; line-height: 1.5; }
+.dl .dl-chart { position: relative; min-height: 120px; width: 100%; }
+.dl .dl-chart svg { display: block; overflow: visible; }
+.dl .dl-chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); font-variant-numeric: tabular-nums; }
+.dl .dl-chart text.dl-val { fill: var(--color-fg); }
+.dl .dl-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.dl .dl-tip .dl-tip-sub { color: var(--cds-text-secondary); }
+.dl .dl-tablewrap { overflow-x: auto; }
+.dl table.dl-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
+.dl .dl-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+.dl .dl-table td { padding: var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.dl .dl-table th.dl-n, .dl .dl-table td.dl-n { text-align: right; white-space: nowrap; }
+.dl .dl-table a { color: var(--color-fg); }
+.dl .dl-table td.dl-path { word-break: break-all; }
+.dl .dl-bad { color: var(--color-bad); }
+.dl details summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.dl details dl { font-size: var(--cds-font-size-caption); line-height: 1.5; }
+.dl details dt { font-weight: var(--cds-font-weight-medium); margin-top: var(--cds-gap-sm); }
+.dl details dd { margin: 0; color: var(--color-fg-muted); }
+</style>
+
+<div class="dl">
+  <header id="top">
+    <h1>DABLO Law Firm — Website Performance</h1>
+    <p class="dl-sub"><b>Last 7 days, to 30 Nov 2026</b> · dablolawfirm.com · Ahrefs Web Analytics</p>
+    <p class="dl-lede"><b data-draw="visitors" data-source="overall" data-field="Visitors" data-row="0" class="dash-skeleton">—</b> people visited the site in the last 7 days. <b data-draw="lead-channel" data-source="channel_share" data-field="Channel" data-row="0" class="dash-skeleton">—</b> brought the most visitors, and insight articles drew <b><span data-draw="insight-pct" data-source="section_views" data-field="Share %" data-where="Section=Insight article" class="dash-skeleton">—</span>%</b> of all page views.</p>
+  </header>
+
+  <section id="kpis" class="dl-grid">
+    <div class="dl-card" id="kpi-visitors">
+      <p class="dl-kpi-label">Visitors</p>
+      <p class="dl-kpi dash-skeleton" data-draw="visitors" data-source="overall" data-field="Visitors" data-row="0">—</p>
+      <p class="dl-kpi-foot">Unique people</p>
+    </div>
+    <div class="dl-card" id="kpi-views">
+      <p class="dl-kpi-label">Page views</p>
+      <p class="dl-kpi" data-draw="views-total" data-source="views_total">—</p>
+      <p class="dl-kpi-foot">Across all pages</p>
+    </div>
+    <div class="dl-card" id="kpi-visit">
+      <p class="dl-kpi-label">Average visit</p>
+      <p class="dl-kpi"><span data-draw="visit-min" data-source="visit_min">—</span> min</p>
+      <p class="dl-kpi-foot">Time on site per visit</p>
+    </div>
+    <div class="dl-card" id="kpi-bounce">
+      <p class="dl-kpi-label">Bounce rate</p>
+      <p class="dl-kpi"><span data-draw="bounce-pct" data-source="bounce_pct">—</span>%</p>
+      <p class="dl-kpi-foot">Left after one page</p>
+    </div>
+    <div class="dl-card" id="kpi-clicks">
+      <p class="dl-kpi-label">Visitors who clicked out</p>
+      <p class="dl-kpi" data-draw="out-visitors" data-source="events" data-field="Visitors" data-row="0">—</p>
+      <p class="dl-kpi-foot"><span data-draw="out-clicks" data-source="events" data-field="Count" data-row="0">—</span> clicks on email, phone and other links</p>
+    </div>
+  </section>
+
+  <section id="highlights" class="dl-grid3">
+    <div class="dl-card dl-hl" id="hl-international">
+      <p class="dl-hl-title">International reach</p>
+      <p class="dl-kpi"><span data-draw="intl-pct" data-source="intl_pct">—</span>%</p>
+      <p class="dl-hl-body">of visitors came from outside Ethiopia, across <b data-draw="country-count" data-source="country_count">—</b> countries.</p>
+    </div>
+    <div class="dl-card dl-hl" id="hl-ai">
+      <p class="dl-hl-title">AI search is sending visitors</p>
+      <p class="dl-kpi" data-draw="ai-visitors" data-source="channels" data-field="Visitors" data-where="Channel=AI search">—</p>
+      <p class="dl-hl-body">visitors came from AI assistants such as ChatGPT and Gemini, staying <b><span data-draw="ai-min" data-source="channel_share" data-field="Avg visit (min)" data-where="Channel=AI search">—</span> min</b> on average versus <b><span data-draw="visit-min" data-source="visit_min">—</span> min</b> site-wide.</p>
+    </div>
+  </section>
+
+  <section id="acquisition" class="dl-grid2">
+    <div class="dl-card" id="channels-card">
+      <h2>How visitors found the site</h2>
+      <p class="dl-note">Visitors by channel, with share of all visitors</p>
+      <div class="dl-chart dash-skeleton" id="channels-chart" data-draw="channels-chart" data-source="channel_share"></div>
+    </div>
+    <div class="dl-card" id="sources-card">
+      <h2>Top referring sources</h2>
+      <p class="dl-note">Where visitors clicked through from</p>
+      <div class="dl-tablewrap">
+        <table class="dl-table" data-source="source_top" data-row-key="Source">
+          <thead><tr><th data-field="Source">Source</th><th class="dl-n" data-field="Visitors">Visitors</th><th class="dl-n" data-field="Avg visit (min)">Avg visit (min)</th></tr></thead>
+          <tbody data-draw="sources-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="content" class="dl-card">
+    <h2>Most-read insight articles</h2>
+    <p class="dl-note">Top 10 articles by visitors</p>
+    <div class="dl-tablewrap">
+      <table class="dl-table" data-source="top_insights" data-row-key="Path">
+        <thead><tr><th data-field="Title">Article</th><th class="dl-n" data-field="Visitors">Visitors</th><th class="dl-n" data-field="Views">Views</th><th class="dl-n" data-field="Avg time (min)">Avg time (min)</th></tr></thead>
+        <tbody data-draw="insights-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pages-audience" class="dl-grid2">
+    <div class="dl-card" id="sections-card">
+      <h2>Page views by part of the site</h2>
+      <p class="dl-note">Share of all page views</p>
+      <div class="dl-chart dash-skeleton" id="sections-chart" data-draw="sections-chart" data-source="section_views"></div>
+    </div>
+    <div class="dl-card" id="countries-card">
+      <h2>Top countries</h2>
+      <p class="dl-note">Visitors by country, top 10</p>
+      <div class="dl-chart dash-skeleton" id="countries-chart" data-draw="countries-chart" data-source="country_top"></div>
+    </div>
+  </section>
+
+  <section id="devices-contact" class="dl-grid2">
+    <div class="dl-card" id="devices-card">
+      <h2>Devices</h2>
+      <p class="dl-note">Visitors by device type</p>
+      <div class="dl-chart dash-skeleton" id="devices-chart" data-draw="devices-chart" data-source="device_share"></div>
+    </div>
+    <div class="dl-card" id="outbound-card">
+      <h2>Contact and outbound clicks</h2>
+      <p class="dl-note">Links visitors clicked to leave the site</p>
+      <div class="dl-tablewrap">
+        <table class="dl-table" data-source="outbound" data-row-key="Link">
+          <thead><tr><th data-field="Link">Link</th><th data-field="Type">Type</th><th class="dl-n" data-field="Clicks">Clicks</th></tr></thead>
+          <tbody data-draw="outbound-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <details id="notes">
+    <summary>Definitions and notes</summary>
+    <dl>
+      <dt>Period</dt><dd>All figures cover the last 7 days, as selected in Ahrefs when the data was exported on 30 Nov 2026.</dd>
+      <dt>Visitors</dt><dd>Unique people. One person can arrive through more than one channel, so channel counts add up to slightly more than the total.</dd>
+      <dt>Bounce rate</dt><dd>Share of visits that viewed only one page and left.</dd>
+      <dt>Average visit / time</dt><dd>How long a visit or a page view lasted, in minutes.</dd>
+      <dt>AI search</dt><dd>Visits referred by AI assistants such as ChatGPT and Gemini.</dd>
+      <dt>Parts of the site</dt><dd>Pages were grouped by their address: Home, People (/people/), Expertise (/expertise/), Guides (/dablo-guide/), Listing (/insights/, /news/), About (/profile/), Contact (/contact-us/); every other page is counted as an insight article.</dd>
+      <dt>Left out</dt><dd>Ahrefs also counted visits to design-preview copies of the site hosted on other domains (github.io and netlify.app). Those are not part of dablolawfirm.com and are excluded.</dd>
+    </dl>
+  </details>
+</div>
+
+<script>
+// ---------- calculations ----------
+const r1 = (v) => Math.round(v * 10) / 10;
+dash.calc('views_total', { inputs: ['pages'], fn: (pages) => d3.sum(pages, (p) => +p.Views), title: 'Total page views', description: 'Sum of views across every tracked page.' });
+dash.calc('bounce_pct', { inputs: ['overall'], fn: (overall) => Math.round(+overall[0]['Bounce rate'] * 100), title: 'Bounce rate (%)', description: 'Site-wide bounce rate as a whole percentage.' });
+dash.calc('visit_min', { inputs: ['overall'], fn: (overall) => Math.round(+overall[0]['Visit duration'] / 6) / 10, title: 'Average visit (minutes)', description: 'Site-wide average visit duration, seconds converted to minutes.' });
+dash.calc('channel_share', {
+  inputs: ['channels', 'overall'],
+  fn: (channels, overall) => channels
+    .map((c) => ({ Channel: c.Channel, Visitors: +c.Visitors, 'Share %': Math.round(+c.Visitors / +overall[0].Visitors * 100), 'Avg visit (min)': Math.round(+c['Visit duration'] / 6) / 10, 'Bounce %': Math.round(+c['Bounce rate'] * 100) }))
+    .sort((a, b) => b.Visitors - a.Visitors),
+  title: 'Channels with share', description: 'Each channel’s visitors as a share of all visitors, with average visit in minutes.'
+});
+dash.calc('source_top', {
+  inputs: ['sources'],
+  fn: (sources) => sources.slice(0, 10).map((s) => ({ Source: s.Source, Visitors: +s.Visitors, 'Avg visit (min)': Math.round(+s['Visit duration'] / 6) / 10 })),
+  title: 'Top 10 sources', description: 'The ten sources with the most visitors.'
+});
+dash.calc('section_views', {
+  inputs: ['pages'],
+  fn: (pages) => {
+    const total = d3.sum(pages, (p) => +p.Views);
+    return d3.rollups(pages, (v) => d3.sum(v, (p) => +p.Views), (p) => p.Section)
+      .map(([Section, Views]) => ({ Section, Views, 'Share %': Math.round(Views / total * 100) }))
+      .sort((a, b) => b.Views - a.Views);
+  },
+  title: 'Page views by part of the site', description: 'Views summed by site section, with share of all views.'
+});
+dash.calc('top_insights', {
+  inputs: ['pages'],
+  fn: (pages) => pages.filter((p) => p.Section === 'Insight article')
+    .sort((a, b) => +b.Visitors - +a.Visitors).slice(0, 10)
+    .map((p) => {
+      const slug = p.Path.replace(/^\/|\/$/g, '').replace(/-/g, ' ');
+      return { Path: p.Path, Title: slug.charAt(0).toUpperCase() + slug.slice(1), Visitors: +p.Visitors, Views: +p.Views, 'Avg time (min)': Math.round(+p['Time on page'] / 6) / 10 };
+    }),
+  title: 'Top 10 insight articles', description: 'Insight articles ranked by visitors; title is taken from the page address.'
+});
+dash.calc('country_top', {
+  inputs: ['countries', 'overall'],
+  fn: (countries, overall) => countries.slice(0, 10).map((c) => ({ Country: c.Country, Visitors: +c.Visitors, 'Share %': Math.round(+c.Visitors / +overall[0].Visitors * 100) })),
+  title: 'Top 10 countries', description: 'Visitors by country with share of all visitors.'
+});
+dash.calc('intl_pct', {
+  inputs: ['countries', 'overall'],
+  fn: (countries, overall) => { const et = countries.find((c) => c.Country === 'Ethiopia'); const t = +overall[0].Visitors; return Math.round((t - (et ? +et.Visitors : 0)) / t * 100); },
+  title: 'Visitors outside Ethiopia (%)', description: 'Share of all visitors not located in Ethiopia.'
+});
+dash.calc('country_count', { inputs: ['countries'], fn: (countries) => countries.length, title: 'Number of countries', description: 'Countries with at least one visitor.' });
+dash.calc('device_share', {
+  inputs: ['devices', 'overall'],
+  fn: (devices, overall) => devices.map((d) => ({ Device: d.Device, Visitors: +d.Visitors, 'Share %': Math.round(+d.Visitors / +overall[0].Visitors * 100), 'Avg visit (min)': Math.round(+d['Visit duration'] / 6) / 10 })),
+  title: 'Devices with share', description: 'Visitors by device type with share of all visitors.'
+});
+
+// ---------- helpers ----------
+window.dlReady = function (el, ...ids) {
+  const st = ids.map((i) => dash.data(i).status);
+  if (st.includes('loading')) { el.classList.add('dash-skeleton'); return false; }
+  el.classList.remove('dash-skeleton');
+  if (st.some((s) => s !== 'ok')) {
+    el.textContent = (st.includes('error') || st.includes('missing')) ? "Couldn't load this data." : '—';
+    return false;
+  }
+  return true;
+};
+window.dlFmt = d3.format(',');
+
+window.dlBars = function (el, rows, aria) {
+  el.replaceChildren();
+  const W = Math.max(el.clientWidth, 200);
+  const rowH = 30, barH = 18;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', rows.length * rowH).attr('role', 'img').attr('aria-label', aria);
+  const meas = (txt, cls) => { const t = svg.append('text').attr('class', cls || '').text(txt); const w = t.node().getComputedTextLength(); t.remove(); return w; };
+  let lw = Math.min(d3.max(rows, (r) => meas(r.label)) + 10, W * 0.42);
+  const vw = d3.max(rows, (r) => meas(r.text, 'dl-val')) + 8;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.value) || 1]).range([0, Math.max(W - lw - vw, 20)]);
+  const tip = d3.select(el).append('div').attr('class', 'dl-tip').style('opacity', 0);
+  const g = svg.selectAll('g').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * rowH})`);
+  g.append('text').attr('x', 0).attr('y', rowH / 2).attr('dy', '0.35em').each(function (d) {
+    let s = d.label; this.textContent = s;
+    while (this.getComputedTextLength() > lw - 10 && s.length > 3) { s = s.slice(0, -1); this.textContent = s + '…'; }
+  });
+  g.append('rect').attr('x', lw).attr('y', (rowH - barH) / 2).attr('height', barH).attr('rx', 3)
+    .attr('width', (d) => Math.max(x(d.value), 2)).style('fill', dash.colors[0]);
+  g.append('text').attr('class', 'dl-val').attr('x', (d) => lw + Math.max(x(d.value), 2) + 6).attr('y', rowH / 2).attr('dy', '0.35em').text((d) => d.text);
+  g.append('rect').attr('x', 0).attr('width', W).attr('height', rowH).style('fill', 'transparent')
+    .on('pointermove', function (ev, d) {
+      tip.replaceChildren();
+      tip.append('div').text(d.label);
+      d.tip.forEach((t) => tip.append('div').attr('class', 'dl-tip-sub').text(t));
+      const [mx, my] = d3.pointer(ev, el);
+      const tw = tip.node().offsetWidth;
+      tip.style('left', Math.min(Math.max(mx + 12, 0), W - tw) + 'px').style('top', (my + 12) + 'px').style('opacity', 1);
+    })
+    .on('pointerleave', () => tip.style('opacity', 0));
+};
+
+window.dlRows = function (tbody, rows, cols, key) {
+  tbody.replaceChildren();
+  rows.forEach((r) => {
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-key', String(r[key]).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D'));
+    cols.forEach((c) => {
+      const td = document.createElement('td');
+      if (c.cls) td.className = c.cls;
+      const v = r[c.f];
+      if (c.link) {
+        const a = document.createElement('a'); a.href = c.link(r); a.target = '_blank'; a.rel = 'noopener'; a.textContent = v; td.appendChild(a);
+      } else td.textContent = c.fmt ? c.fmt(v) : v;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+};
+</script>
+
+<script>
+// ---------- numbers ----------
+const one = (name, id, get, fmt) => dash.draw(name, (el) => {
+  if (!dlReady(el, id)) return;
+  const v = get(dash.data(id).data);
+  el.textContent = v == null ? '—' : fmt(v);
+});
+const f1 = d3.format('.1f');
+one('visitors', 'overall', (d) => +d[0].Visitors, dlFmt);
+one('views-total', 'views_total', (d) => d, dlFmt);
+one('visit-min', 'visit_min', (d) => d, f1);
+one('bounce-pct', 'bounce_pct', (d) => d, String);
+one('out-visitors', 'events', (d) => +d[0].Visitors, dlFmt);
+one('out-clicks', 'events', (d) => +d[0].Count, dlFmt);
+one('lead-channel', 'channel_share', (d) => d[0] && d[0].Channel, String);
+one('insight-pct', 'section_views', (d) => { const r = d.find((x) => x.Section === 'Insight article'); return r && r['Share %']; }, String);
+one('intl-pct', 'intl_pct', (d) => d, String);
+one('country-count', 'country_count', (d) => d, String);
+one('ai-visitors', 'channels', (d) => { const r = d.find((x) => x.Channel === 'AI search'); return r && +r.Visitors; }, dlFmt);
+one('ai-min', 'channel_share', (d) => { const r = d.find((x) => x.Channel === 'AI search'); return r && r['Avg visit (min)']; }, f1);
+
+// ---------- charts ----------
+dash.draw('channels-chart', (el) => {
+  if (!dlReady(el, 'channel_share')) return;
+  const rows = dash.data('channel_share').data.map((c) => ({ label: c.Channel, value: c.Visitors, text: `${dlFmt(c.Visitors)} · ${c['Share %']}%`, tip: [`${dlFmt(c.Visitors)} visitors (${c['Share %']}%)`, `Avg visit ${f1(c['Avg visit (min)'])} min`, `Bounce rate ${c['Bounce %']}%`] }));
+  dlBars(el, rows, 'Bar chart of visitors by channel');
+});
+dash.draw('sections-chart', (el) => {
+  if (!dlReady(el, 'section_views')) return;
+  const rows = dash.data('section_views').data.map((s) => ({ label: s.Section, value: s.Views, text: `${s['Share %']}%`, tip: [`${dlFmt(s.Views)} page views`, `${s['Share %']}% of all views`] }));
+  dlBars(el, rows, 'Bar chart of page views by part of the site');
+});
+dash.draw('countries-chart', (el) => {
+  if (!dlReady(el, 'country_top')) return;
+  const rows = dash.data('country_top').data.map((c) => ({ label: c.Country, value: c.Visitors, text: dlFmt(c.Visitors), tip: [`${dlFmt(c.Visitors)} visitors`, `${c['Share %']}% of all visitors`] }));
+  dlBars(el, rows, 'Bar chart of visitors by country, top 10');
+});
+dash.draw('devices-chart', (el) => {
+  if (!dlReady(el, 'device_share')) return;
+  const rows = dash.data('device_share').data.map((d) => ({ label: d.Device, value: d.Visitors, text: `${dlFmt(d.Visitors)} · ${d['Share %']}%`, tip: [`${dlFmt(d.Visitors)} visitors (${d['Share %']}%)`, `Avg visit ${f1(d['Avg visit (min)'])} min`] }));
+  dlBars(el, rows, 'Bar chart of visitors by device type');
+});
+
+// ---------- tables ----------
+const tableDraw = (name, id, cols, key) => dash.draw(name, (tb) => {
+  const st = dash.data(id).status;
+  if (st === 'loading') { tb.replaceChildren(); return; }
+  if (st !== 'ok') {
+    tb.replaceChildren();
+    const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols.length;
+    td.textContent = (st === 'error' || st === 'missing') ? "Couldn't load this data." : '—';
+    tr.appendChild(td); tb.appendChild(tr); return;
+  }
+  dlRows(tb, dash.data(id).data, cols, key);
+});
+tableDraw('sources-table', 'source_top', [
+  { f: 'Source' }, { f: 'Visitors', cls: 'dl-n', fmt: dlFmt }, { f: 'Avg visit (min)', cls: 'dl-n', fmt: f1 }
+], 'Source');
+tableDraw('insights-table', 'top_insights', [
+  { f: 'Title', link: (r) => 'https://dablolawfirm.com' + r.Path }, { f: 'Visitors', cls: 'dl-n', fmt: dlFmt }, { f: 'Views', cls: 'dl-n', fmt: dlFmt }, { f: 'Avg time (min)', cls: 'dl-n', fmt: f1 }
+], 'Path');
+tableDraw('outbound-table', 'outbound', [
+  { f: 'Link', cls: 'dl-path' }, { f: 'Type' }, { f: 'Clicks', cls: 'dl-n' }
+], 'Link');
+</script>
+
+<p class="dl-foot">Source: Ahrefs Web Analytics export for dablolawfirm.com, 30 Nov 2026.</p>
+</div>
+</body>
+</html>
